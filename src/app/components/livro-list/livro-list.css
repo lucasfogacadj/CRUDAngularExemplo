@@ -22,6 +22,30 @@
   color: #4b5563;
 }
 
+.filtro {
+  margin-bottom: 16px;
+}
+
+.filtro label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.filtro-controle {
+  display: flex;
+  gap: 8px;
+}
+
+.filtro input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;

@@ -20,13 +20,41 @@
     </div>
   }
 
+  @if (!carregando && livros.length > 0 && !erro) {
+    <section class="filtro">
+      <label for="filtroTitulo">Filtrar por titulo</label>
+
+      <div class="filtro-controle">
+        <input
+          id="filtroTitulo"
+          type="search"
+          [value]="filtroTitulo"
+          (input)="atualizarFiltroTitulo($event)"
+          placeholder="Digite parte do titulo"
+        />
+
+        @if (filtroTitulo) {
+          <button type="button" class="btn btn-sm" (click)="limparFiltro()">
+            Limpar
+          </button>
+        }
+      </div>
+    </section>
+  }
+
   @if (!carregando && livros.length === 0 && !erro) {
     <div class="empty-state">
       Nenhum livro cadastrado.
     </div>
   }
 
-  @if (!carregando && livros.length > 0) {
+  @if (!carregando && livros.length > 0 && livrosFiltrados.length === 0 && !erro) {
+    <div class="empty-state">
+      Nenhum livro encontrado para esse filtro.
+    </div>
+  }
+
+  @if (!carregando && livrosFiltrados.length > 0) {
     <table class="table">
       <thead>
         <tr>
@@ -40,7 +68,7 @@
       </thead>
 
       <tbody>
-        @for (livro of livros; track livro.id) {
+        @for (livro of livrosFiltrados; track livro.id) {
           <tr>
             <td>{{ livro.id }}</td>
             <td>{{ livro.titulo }}</td>

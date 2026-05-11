@@ -13,6 +13,7 @@ import { LivroService } from '../../services/livro.service';
 })
 export class LivroListComponent implements OnInit {
   livros: Livro[] = [];
+  filtroTitulo = '';
   carregando = false;
   erro = '';
 
@@ -37,6 +38,27 @@ export class LivroListComponent implements OnInit {
         console.error(erro);
       }
     });
+  }
+
+  get livrosFiltrados(): Livro[] {
+    const filtro = this.filtroTitulo.trim().toLowerCase();
+
+    if (!filtro) {
+      return this.livros;
+    }
+
+    return this.livros.filter((livro) =>
+      livro.titulo.toLowerCase().includes(filtro)
+    );
+  }
+
+  atualizarFiltroTitulo(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.filtroTitulo = input.value;
+  }
+
+  limparFiltro(): void {
+    this.filtroTitulo = '';
   }
 
   excluir(id: number | undefined): void {

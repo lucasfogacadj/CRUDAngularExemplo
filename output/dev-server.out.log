@@ -1,0 +1,41 @@
+
+> crud-biblioteca@0.0.0 start:all
+> concurrently "npm start" "npm run api"
+
+[1] 
+[1] > crud-biblioteca@0.0.0 api
+[1] > json-server --watch db.json --port 3000
+[1] 
+[0] 
+[0] > crud-biblioteca@0.0.0 start
+[0] > ng serve
+[0] 
+[1] 
+[1]   \{^_^}/ hi!
+[1] 
+[1]   Loading db.json
+[1]   Done
+[1] 
+[1]   Resources
+[1]   http://localhost:3000/livros
+[1] 
+[1]   Home
+[1]   http://localhost:3000
+[1] 
+[1]   Type s + enter at any time to create a snapshot of the database
+[1]   Watching...
+[1] 
+[0] [33m>[39m Building...
+[0] [32m√[39m Building...
+[0] [1mInitial chunk files[22m[2m | [22m[1mNames[22m        [2m | [22m [1mRaw size[22m
+[0] [32mmain.js[39m            [2m | [22m[2mmain[22m         [2m | [22m [36m40.48 kB[39m[2m | [22m
+[0] [32mstyles.css[39m         [2m | [22m[2mstyles[22m       [2m | [22m[36m248 bytes[39m[2m | [22m
+[0] [32mpolyfills.js[39m       [2m | [22m[2mpolyfills[22m    [2m | [22m [36m95 bytes[39m[2m | [22m
+[0] 
+[0] [1m [22m                  [2m | [22m[1mInitial total[22m[2m | [22m [1m40.83 kB[22m
+[0] 
+[0] Application bundle generation complete. [1.327 seconds] - 2026-05-11T22:49:50.596Z
+[0] 
+[0] Watch mode enabled. Watching for file changes...
+[0] NOTE: Raw file sizes do not reflect development server per-request transformations.
+[0]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m4200[22m/[39m
